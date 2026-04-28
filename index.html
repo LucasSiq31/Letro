@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LETRO</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+</head>
+<body>
+
+    <!-- Mensagem de Vitória -->
+    <div class="fundo" id="vitoria">
+        <div class="mensagem">
+            <h1>Vitória</h1>
+            <hr>
+            <p>Você adivinhou a palavra!</p>
+
+            <div>
+                <img src="img/cronometro.png" alt="">
+                <b>Tempo: </b>
+                <p id="tentativas-Vitoria" class="tempo">00:00</p>
+            </div>
+
+            <div>
+                <img src="img/tentativa.png" alt="">
+                <b>Tentativas: </b>
+                <p id="tempo-Vitoria" class="tentativas">1</p>
+            </div>
+
+            <button onclick="reiniciar()">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <!-- Mensagem de derrota -->
+    <div class="fundo" id="derrota">
+        <div class="mensagem">
+            <h1>Derrota</h1>
+            <hr>
+            <p>Você errou, a palavra era <b id="palavraMensagem"></b>!</p>
+
+            <div>
+                <img src="img/cronometro.png" alt="">
+                <b>Tempo: </b>
+                <p id="tentativas-Derrota" class="tempo">00:00</p>
+            </div>
+
+            <div>
+                <img src="img/tentativa.png" alt="">
+                <b>Tentativas: </b>
+                <p id="tempo-Derrota" class="tentativas">1</p>
+            </div>
+
+            <button onclick="reiniciar()">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <!-- Mensagem de derrota -->
+    <div class="fundo" id="tutorial">
+        <div class="tutorial">
+            <h1>Bem Vindo!</h1>
+            <hr>
+            <p>Descubra a palavra em 6 tentativas. Depois de cada tentativa, aparecerão dicas apara te ajudar a encontrar a palavra mais rápido</p>
+
+            <div>
+                <p>Quando uma letra está Verde, significa que ela está no local correto.</p>
+                <div class="exemplo">
+                    <div class="correta">L</div>
+                    <div class="desabilitada">E</div>
+                    <div class="desabilitada">T</div>
+                    <div class="desabilitada">R</div>
+                    <div class="desabilitada">O</div>
+                </div>
+            </div>
+
+            <div>
+                <p>Quando uma letra está Amarela, significa que ela está presente na palavra, mas não está no lugar correto</p>
+                <div class="exemplo">
+                    <div class="desabilitada">L</div>
+                    <div class="desabilitada">E</div>
+                    <div class="presente">T</div>
+                    <div class="desabilitada">R</div>
+                    <div class="desabilitada">O</div>
+                </div>
+            </div>
+
+            <div>
+                <p>Quando uma letra não está Amarela ou Verde, significa que ela não está na palavra.</p>
+                <div class="exemplo">
+                    <div class="desabilitada">L</div>
+                    <div class="desabilitada">E</div>
+                    <div class="desabilitada">T</div>
+                    <div class="desabilitada">R</div>
+                    <div class="errada">O</div>
+                </div>
+            </div>
+
+            <p>As palavras podem conter letras repitidas.</p>
+
+            <button onclick="reiniciar()">Jogar</button>
+        </div>
+    </div>
+
+    <div class="exemplo">
+        <div class="correta">L</div>
+        <div class="errada">E</div>
+        <div class="presente">T</div>
+        <div class="correta">R</div>
+        <div class="presente">O</div>
+    </div>
+    <div class="linha"></div>
+
+    <main>
+        <div class="alerta" id="alerta">
+            <p>A palavra está incompleta!</p>
+        </div>
+
+        <div class="dados">
+            <div>
+                <img src="img/cronometro.png" alt="">
+                <b>Tempo: </b>
+                <p id="cronometro">00:00</p>
+            </div>
+
+            <div>
+                <img src="img/tentativa.png" alt="">
+                <b>Tentativas: </b>
+                <p id="tentativas">1</p>
+            </div>
+        </div>
+
+        <div id="jogo"></div>
+        <button onclick="validar()">Validar</button>
+    </main>
+
+    <script src="palavras.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
