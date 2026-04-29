@@ -97,12 +97,14 @@ button:hover{
     display: none;
 }
 
-.tutorial{
+.tutorial, .mensagem{
     background-color: #3f344e;
     max-width: 400px;
     padding: 30px;
     border-radius: 30px;
     margin: 30px;
+    overflow:auto;
+    max-height: calc(100% - 120px);
 }
 
 .mensagem{
@@ -208,4 +210,21 @@ input:focus {
     outline: 0px;
     background-color: rgba(255, 255, 255, 0.05);
     transition: 1s;
+}
+
+/* Responsividade */
+@media screen and (max-width: 420px) {
+    main{
+        width: 290px;
+        margin: 10px auto;
+    }
+    input{ 
+        font-size: 30px;
+        width: 40px;
+        height: 40px;
+        padding: 7px;
+    }
+    .alerta{
+        width: 290px;
+    }
 }
